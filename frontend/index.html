@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мониторинг конкурентов</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header__brand">
+        <span class="header__logo">◈</span>
+        <div>
+          <h1>Мониторинг конкурентов</h1>
+          <p class="header__subtitle">Видеопродакшн · 3D · Моушн-дизайн</p>
+        </div>
+      </div>
+      <button type="button" id="historyToggle" class="btn btn--ghost">История</button>
+    </header>
+
+    <main class="main">
+      <section class="panel">
+        <div class="tabs">
+          <button type="button" class="tab tab--active" data-tab="text">Текст</button>
+          <button type="button" class="tab" data-tab="image">Изображение</button>
+          <button type="button" class="tab" data-tab="url">URL сайта</button>
+          <button type="button" class="tab" data-tab="dossier">Досье</button>
+          <button type="button" class="tab" data-tab="arena">Арена</button>
+        </div>
+
+        <div class="tab-content tab-content--active" id="tab-text">
+          <label class="label" for="textInput">Текст конкурента</label>
+          <textarea id="textInput" class="textarea" rows="8" placeholder="Вставьте описание услуг, оффер или текст с сайта конкурента…"></textarea>
+        </div>
+
+        <div class="tab-content" id="tab-image">
+          <label class="label">Изображение конкурента</label>
+          <div id="dropZone" class="drop-zone">
+            <input type="file" id="fileInput" accept="image/*" multiple hidden>
+            <div class="drop-zone__icon">🖼</div>
+            <p>Перетащите одно или несколько изображений или <span class="link">выберите файлы</span></p>
+            <p class="drop-zone__hint">Баннеры, скриншоты сайтов, обложки портфолио</p>
+            <div id="preview" class="preview hidden"></div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="tab-url">
+          <label class="label" for="urlInput">URL демо-страницы конкурента</label>
+          <input type="url" id="urlInput" class="input" placeholder="https://example.com">
+        </div>
+
+        <div class="tab-content" id="tab-dossier">
+          <label class="label" for="dossierName">Название конкурента</label>
+          <input type="text" id="dossierName" class="input" placeholder="Напр. Студия 2U">
+
+          <label class="label" for="dossierText" style="margin-top:14px">Заметки / текст (необязательно)</label>
+          <textarea id="dossierText" class="textarea" rows="4" placeholder="Оффер, услуги, цены, ваши наблюдения…"></textarea>
+
+          <label class="label" for="dossierUrl" style="margin-top:14px">URL сайта (необязательно)</label>
+          <input type="url" id="dossierUrl" class="input" placeholder="https://example.com">
+
+          <label class="label" style="margin-top:14px">Фото / макеты (несколько)</label>
+          <div id="dossierDrop" class="drop-zone">
+            <input type="file" id="dossierFileInput" accept="image/*" multiple hidden>
+            <div class="drop-zone__icon">🗂</div>
+            <p>Перетащите фото конкурента или <span class="link">выберите файлы</span></p>
+            <p class="drop-zone__hint">Всё уйдёт в один сводный разбор по этой компании</p>
+            <div id="dossierPreview" class="preview hidden"></div>
+          </div>
+
+          <label class="label" style="margin-top:14px">Файлы: прайс / бриф / презентация (PDF, DOCX, TXT)</label>
+          <div id="dossierDocsDrop" class="drop-zone drop-zone--mini">
+            <input type="file" id="dossierDocsInput" accept=".pdf,.docx,.txt,.md" multiple hidden>
+            <div class="drop-zone__icon">📄</div>
+            <p>Перетащите документы или <span class="link">выберите файлы</span></p>
+            <p class="drop-zone__hint">Текст из них войдёт в общий анализ</p>
+            <div id="dossierDocsList" class="docs-list hidden"></div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="tab-arena">
+          <p class="label" style="margin-bottom:10px">Сравнение двух конкурентов бок о бок</p>
+          <div class="arena-grid">
+            <div class="arena-col">
+              <h4 class="arena-col__title arena-col__title--a">Конкурент А</h4>
+              <input type="text" id="arenaNameA" class="input" placeholder="Название А">
+              <textarea id="arenaTextA" class="textarea" rows="3" placeholder="Текст / оффер"></textarea>
+              <input type="url" id="arenaUrlA" class="input" placeholder="https:// (URL)">
+              <div id="arenaDropA" class="drop-zone drop-zone--mini">
+                <input type="file" id="arenaFileA" accept="image/*" multiple hidden>
+                <p>🖼 Фото А (до 5)</p>
+                <div id="arenaPreviewA" class="preview hidden"></div>
+              </div>
+            </div>
+            <div class="arena-col">
+              <h4 class="arena-col__title arena-col__title--b">Конкурент Б</h4>
+              <input type="text" id="arenaNameB" class="input" placeholder="Название Б">
+              <textarea id="arenaTextB" class="textarea" rows="3" placeholder="Текст / оффер"></textarea>
+              <input type="url" id="arenaUrlB" class="input" placeholder="https:// (URL)">
+              <div id="arenaDropB" class="drop-zone drop-zone--mini">
+                <input type="file" id="arenaFileB" accept="image/*" multiple hidden>
+                <p>🖼 Фото Б (до 5)</p>
+                <div id="arenaPreviewB" class="preview hidden"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" id="analyzeBtn" class="btn btn--primary">
+          <span id="btnLabel">Проанализировать</span>
+          <span id="btnSpinner" class="spinner hidden"></span>
+        </button>
+      </section>
+
+      <section class="panel results-panel">
+        <h2 class="panel__title">Результат анализа</h2>
+        <div id="errorBox" class="error-box hidden"></div>
+        <div id="results" class="results">
+          <p class="placeholder">Результаты появятся здесь после анализа</p>
+        </div>
+      </section>
+    </main>
+
+    <aside id="historyPanel" class="history-panel hidden">
+      <div class="history-panel__header">
+        <h3>История запросов</h3>
+        <div class="history-panel__actions">
+          <button type="button" id="clearHistory" class="btn btn--ghost btn--sm">Очистить</button>
+          <button type="button" id="closeHistory" class="btn btn--ghost btn--sm">✕</button>
+        </div>
+      </div>
+      <ul id="historyList" class="history-list"></ul>
+    </aside>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
